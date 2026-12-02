@@ -1,3 +1,5 @@
+from workshop.costs import order_total
+from workshop.display import show_order
 def line_cost(row):
     return row["price"] * row["quantity"]
 
@@ -12,8 +14,8 @@ def show_order(order):
         print("No items")
     for row in order:
         print(row["item"], row["quantity"], line_cost(row))
-
-order = [{"item": "soup", "price": 3, "quantity": 2},
+def main():
+    order = [{"item": "soup", "price": 3, "quantity": 2},
          {"item": "bread", "price": 2, "quantity": 1}]
 while True:
     choice = input("1 Show, 2 Total, 0 Exit: ")
@@ -25,3 +27,6 @@ while True:
         print(order_total(order))
     else:
         print("Unknown choice")
+
+if __name__ == "__main__":
+    main()
